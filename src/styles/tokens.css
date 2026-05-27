@@ -1,0 +1,36 @@
+:root {
+  /* Brand */
+  --brand-primary: #6b1fb1;
+  --brand-accent: #8a3fd1;
+  --brand-light: #f1e9fb;
+  --brand-dark: #3f1370;
+
+  /* States */
+  --state-active: #e0731a;
+  --success: #16a34a;
+  --success-bg: rgba(22, 163, 74, 0.1);
+  --danger: #c0182b;
+  --danger-bg: rgba(192, 24, 43, 0.07);
+  --danger-border: rgba(192, 24, 43, 0.28);
+
+  /* Typography */
+  --prompt-text: #b23a1f;
+  --text-default: #1b1726;
+  --text-muted: #6b6478;
+
+  /* Surfaces */
+  --bg: #f4f2f8;
+  --surface: #ffffff;
+  --surface-2: #f7f4fb;
+  --divider: #e7e2ef;
+
+  /* Effects */
+  --ring: rgba(107, 31, 177, 0.25);
+  --shadow-sm: 0 1px 2px rgba(27, 23, 38, 0.06);
+  --shadow: 0 1px 3px rgba(27, 23, 38, 0.06), 0 6px 20px rgba(27, 23, 38, 0.06);
+  --shadow-lg: 0 10px 30px rgba(27, 23, 38, 0.1);
+
+  /* Layout */
+  --app-max-width: 1280px;
+  --topbar-height: 64px;
+}

@@ -1,0 +1,705 @@
+/* ============================================================
+   Phone Call Order Intake — polished light theme
+   All colors come from CSS variables in styles/tokens.css.
+   ============================================================ */
+
+.oc-app {
+  background: var(--bg);
+  color: var(--text-default);
+  min-height: 100svh;
+}
+
+/* ---------- Top bar ---------- */
+.oc-topBar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: saturate(160%) blur(8px);
+  border-bottom: 1px solid var(--divider);
+}
+
+.oc-topBarInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: var(--app-max-width);
+  margin: 0 auto;
+  padding: 12px 24px;
+}
+
+.oc-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.oc-brandMark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand-accent), var(--brand-primary));
+  box-shadow: var(--shadow-sm);
+}
+
+.oc-brandName {
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.15;
+}
+
+.oc-brandSub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.oc-timer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.oc-timerWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.oc-timerLabel {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.oc-timerValue {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  padding: 6px 12px;
+  border: 1px solid var(--divider);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.oc-timerBar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(27, 23, 38, 0.08);
+  overflow: hidden;
+  width: 220px;
+}
+
+.oc-timerBarFill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand-primary), var(--state-active));
+  transition: width 0.4s ease;
+}
+
+/* ---------- Layout ---------- */
+.oc-layout {
+  display: grid;
+  grid-template-columns: 264px 1fr;
+  gap: 0;
+  width: 100%;
+  max-width: var(--app-max-width);
+  margin: 0 auto;
+  min-height: calc(100svh - var(--topbar-height));
+}
+
+.oc-rail {
+  border-right: 1px solid var(--divider);
+  padding: 20px 14px;
+  position: sticky;
+  top: var(--topbar-height);
+  align-self: start;
+}
+
+.oc-railTitle {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  padding-left: 4px;
+}
+
+/* Step items are now clickable buttons */
+.oc-stepItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+}
+
+.oc-stepItem + .oc-stepItem {
+  margin-top: 6px;
+}
+
+.oc-stepItem:hover:not(:disabled):not(.oc-stepItemActive) {
+  background: var(--surface-2);
+  border-color: var(--divider);
+}
+
+.oc-stepItem:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.oc-stepItem:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+.oc-stepItem:disabled,
+.oc-stepItemLocked {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.oc-stepNum {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1.5px solid var(--divider);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+  background: var(--surface);
+  flex: 0 0 auto;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.oc-stepMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.oc-stepLabel {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.oc-stepSub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.oc-stepItemActive {
+  background: var(--brand-light);
+  border-color: rgba(107, 31, 177, 0.22);
+  box-shadow: inset 3px 0 0 var(--brand-primary);
+}
+
+.oc-stepItemActive .oc-stepNum {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.oc-stepItemComplete .oc-stepNum {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+
+.oc-stepItemError {
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+}
+
+.oc-stepItemError .oc-stepNum {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* ---------- Content ---------- */
+.oc-content {
+  padding: 22px 24px 32px 24px;
+  min-width: 0;
+}
+
+.oc-bubble {
+  position: relative;
+  background: var(--brand-light);
+  border: 1px solid rgba(107, 31, 177, 0.16);
+  border-left: 4px solid var(--brand-accent);
+  border-radius: 14px;
+  padding: 14px 16px;
+  color: var(--prompt-text);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.oc-customerHeader {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.oc-card {
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.oc-cardTitle {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.oc-cardValue {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* ---------- Step panel ---------- */
+.oc-stepPanel {
+  border: 1px solid var(--divider);
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.oc-stepPanelHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.oc-stepPanelStep {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--brand-primary);
+  margin-bottom: 4px;
+}
+
+.oc-stepPanelTitle {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.oc-statusPill {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.oc-statusPill--ok {
+  color: var(--success);
+  background: var(--success-bg);
+  border-color: rgba(22, 163, 74, 0.25);
+}
+
+.oc-statusPill--err {
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+.oc-statusPill--info {
+  color: var(--brand-primary);
+  background: var(--brand-light);
+  border-color: rgba(107, 31, 177, 0.22);
+}
+
+.oc-error {
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---------- Forms ---------- */
+.oc-formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.oc-formGrid1 {
+  grid-template-columns: 1fr;
+}
+
+.oc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.oc-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.oc-input,
+.oc-textarea,
+.oc-select {
+  width: 100%;
+  border: 1px solid var(--divider);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--surface);
+  color: var(--text-default);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.oc-input::placeholder,
+.oc-textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.oc-input:focus,
+.oc-textarea:focus,
+.oc-select:focus {
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+.oc-textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.oc-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.oc-switchRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--divider);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.oc-checkbox {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  accent-color: var(--brand-primary);
+  cursor: pointer;
+}
+
+/* ---------- Buttons ---------- */
+.oc-btnRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 18px;
+  margin-top: 4px;
+  border-top: 1px solid var(--divider);
+}
+
+.oc-btnGroup {
+  display: flex;
+  gap: 10px;
+}
+
+.oc-btn {
+  border-radius: 12px;
+  border: 1px solid var(--divider);
+  background: var(--surface);
+  color: var(--text-default);
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.05s ease;
+}
+
+.oc-btn:hover:not(:disabled) {
+  border-color: var(--brand-accent);
+  background: var(--surface-2);
+}
+
+.oc-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.oc-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+.oc-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.oc-btnPrimary {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #fff;
+}
+
+.oc-btnPrimary:hover:not(:disabled) {
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
+}
+
+.oc-btnDanger {
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.oc-btnDanger:hover:not(:disabled) {
+  border-color: var(--danger);
+  background: rgba(192, 24, 43, 0.12);
+}
+
+.oc-dividerRow {
+  height: 1px;
+  background: var(--divider);
+  margin: 16px 0;
+}
+
+/* ---------- Slot / plan cards ---------- */
+.oc-slotGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.oc-slotBtn {
+  text-align: left;
+  border-radius: 14px;
+  border: 1px solid var(--divider);
+  background: var(--surface);
+  color: var(--text-default);
+  padding: 14px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.oc-slotBtn:hover:not(:disabled) {
+  border-color: var(--brand-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.oc-slotBtn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+.oc-slotBtnActive {
+  border-color: var(--brand-primary);
+  background: var(--brand-light);
+}
+
+.oc-slotBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.oc-slotTime {
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.oc-slotMeta {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* ---------- Orders tabs + tables ---------- */
+.oc-ordersTabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--divider);
+  margin-top: 18px;
+  padding-top: 16px;
+}
+
+.oc-tabBtn {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--divider);
+  background: var(--surface);
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.oc-tabBtn:hover {
+  border-color: var(--brand-accent);
+  color: var(--text-default);
+}
+
+.oc-tabBtnActive {
+  background: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: #fff;
+}
+
+.oc-tableWrap {
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  overflow: auto;
+  margin-top: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--divider);
+  padding: 11px 14px;
+  font-size: 13px;
+  text-align: left;
+}
+
+th {
+  background: rgba(138, 63, 209, 0.1);
+  color: var(--brand-primary);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+tbody tr {
+  transition: background 0.12s ease;
+}
+
+tbody tr:hover {
+  background: var(--surface-2);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.oc-muted {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* ---------- Responsive: rail becomes a horizontal stepper ---------- */
+@media (max-width: 1100px) {
+  .oc-layout {
+    grid-template-columns: 1fr;
+  }
+  .oc-rail {
+    position: static;
+    border-right: none;
+    border-bottom: 1px solid var(--divider);
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 12px;
+    scrollbar-width: thin;
+  }
+  .oc-railTitle {
+    display: none;
+  }
+  .oc-stepItem {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+  }
+  .oc-stepItem + .oc-stepItem {
+    margin-top: 0;
+  }
+  .oc-stepSub {
+    display: none;
+  }
+  .oc-customerHeader {
+    grid-template-columns: 1fr;
+  }
+  .oc-formGrid {
+    grid-template-columns: 1fr;
+  }
+  .oc-slotGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .oc-topBarInner {
+    padding: 10px 16px;
+  }
+  .oc-content {
+    padding: 16px 16px 28px 16px;
+  }
+  .oc-brandSub {
+    display: none;
+  }
+  .oc-timerBar {
+    display: none;
+  }
+  .oc-slotGrid {
+    grid-template-columns: 1fr;
+  }
+  .oc-stepPanelHeader {
+    flex-direction: column;
+  }
+}
